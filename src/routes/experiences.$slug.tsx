@@ -48,6 +48,11 @@ const GALLERIES: Record<string, { src: string; alt: string }[]> = {
     { src: dc4.url, alt: "A couple enjoying a candle-lit dinner on the open deck at night" },
     { src: dc5.url, alt: "Guests enjoying drinks and dinner on board at night" },
   ],
+  "candle-light-dinner-havelock": [
+    { src: "/media/candle-light-dinner/romantic-candle-light-dinner-photography-havelock-1600.webp", alt: "Candle light dinner Havelock — table for two inside a ring of heart-shaped lights on the cruise deck" },
+    { src: "/media/candle-light-dinner/candle-light-dinner-havelock-table-1600.webp", alt: "Candlelight dinner Havelock — couple enjoying dinner on the Canopus Marine cruise at night" },
+    { src: "/media/candle-light-dinner/candle-light-dinner-havelock-couple-1600.webp", alt: "Couple at a private candle light dinner table with roses on the open deck in Havelock" },
+  ],
   "sunset-cruise": [
     { src: sc1.url, alt: "Guests raising a toast with welcome drinks on deck at golden hour" },
     { src: sc2.url, alt: "Guests silhouetted against the sunset sky from the cruise deck" },
@@ -57,8 +62,20 @@ const GALLERIES: Record<string, { src: string; alt: string }[]> = {
   ],
 };
 
+// More short clips shown under the gallery on specific pages (muted, looping, lazy-loaded).
+const EXTRA_VIDEOS: Record<string, { src: string; poster: string; label: string }[]> = {
+  "candle-light-dinner-havelock": [
+    { src: "/media/candle-light-dinner/dinner-cruise-dance-party-havelock.mp4", poster: "/media/candle-light-dinner/dinner-cruise-dance-party-havelock-poster.jpg", label: "Dance floor and candle light dinner tables on the Havelock dinner cruise" },
+    { src: "/media/candle-light-dinner/candle-light-dinner-cruise-table.mp4", poster: "/media/candle-light-dinner/candle-light-dinner-cruise-table-poster.jpg", label: "Candle light dinner table set up on the cruise deck in Havelock" },
+  ],
+};
+
 // Featured video shown in the "Moments from the Cruise" gallery section.
 const FEATURED_VIDEO: Record<string, { src: string; poster: string }> = {
+  "candle-light-dinner-havelock": {
+    src: "/media/candle-light-dinner/candle-light-dinner-table-setup-havelock.mp4",
+    poster: "/media/candle-light-dinner/candle-light-dinner-table-setup-havelock-poster.jpg",
+  },
   "sunset-cruise": {
     src: scVideo.url,
     poster: scVideoPoster.url,
@@ -196,7 +213,7 @@ function Page() {
 
             {gallery && (
               <div className="mt-14">
-                <SectionHeading kicker="On Board" title="Moments from the Cruise" />
+                <SectionHeading kicker="On Board" title={EXTRA_VIDEOS[x.slug] ? `${x.title} — Photos & Videos` : "Moments from the Cruise"} />
                 <div className={`mt-8 grid gap-5 ${featuredVideo ? "lg:grid-cols-[minmax(0,290px)_1fr] lg:items-start lg:gap-8" : ""}`}>
                   {featuredVideo && (
                     <figure className="mx-auto w-full max-w-[290px] lg:mx-0">
@@ -205,7 +222,7 @@ function Page() {
                           ref={videoRef}
                           src={featuredVideo.src}
                           poster={featuredVideo.poster}
-                          aria-label="Video: moments from the sunset cruise"
+                          aria-label={`Video: ${x.fullTitle ?? x.title}`}
                           autoPlay
                           muted={!soundOn}
                           loop
@@ -253,6 +270,13 @@ function Page() {
                     })}
                   </div>
                 </div>
+                {EXTRA_VIDEOS[x.slug] && (
+                  <div className="mt-6 grid grid-cols-2 items-start gap-4">
+                    {EXTRA_VIDEOS[x.slug]!.map((v) => (
+                      <video key={v.src} src={v.src} poster={v.poster} aria-label={`Video: ${v.label}`} autoPlay muted loop playsInline preload="none" controlsList="nodownload" disablePictureInPicture onContextMenu={(e) => e.preventDefault()} className="w-full rounded-xl bg-foreground shadow-lg" />
+                    ))}
+                  </div>
+                )}
               </div>
             )}
           </article>

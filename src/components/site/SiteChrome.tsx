@@ -17,7 +17,7 @@ const social = [
   { href: "https://www.instagram.com/semisubmarineandaman/", label: "Instagram", Icon: Instagram },
   { href: "https://www.youtube.com/channel/UCjqfZLd4oA9XIW57UZ0eTdA", label: "YouTube", Icon: Youtube },
 ];
-const cruiseLinks = [["Lunch Cruise", "/experiences/lunch-cruise"], ["Sunset Cruise", "/experiences/sunset-cruise"], ["Dinner Cruise", "/experiences/dinner-cruise"]] as const;
+const cruiseLinks = [["Lunch Cruise", "/experiences/lunch-cruise"], ["Sunset Cruise", "/experiences/sunset-cruise"], ["Dinner Cruise", "/experiences/dinner-cruise"], ["Candle Light Dinner", "/experiences/candle-light-dinner-havelock"]] as const;
 const activityLinks = [["Parasailing", "parasailing"], ["Game Fishing", "game-fishing"], ["Jet Ski", "jet-ski"], ["Flying Board", "flying-board"], ["Kayaking Day", "kayaking-day"], ["Kayaking Night", "kayaking-night"], ["Shore Scuba", "shore-scuba"], ["Boat Scuba", "boat-scuba"], ["Snorkeling — 10 Minutes", "snorkelling"], ["Snorkeling — 20 Minutes", "snorkeling-20-minutes"], ["Sea Walk", "sea-walk"], ["Underwater Scooter", "underwater-scooter"], ["Glass Bottom", "glass-bottom"], ["Sofa Ride", "sofa-ride"], ["Banana Ride", "banana-ride"], ["Dragon Ride", "dragon-ride"], ["Disco Ride", "disco-ride"], ["Dolphin Ride", "dolphin-ride"]] as const;
 
 function Socials() { return <div className="flex items-center gap-2">{social.map(({href,label,Icon}) => <a key={label} href={href} aria-label={label} target="_blank" rel="noreferrer" className="grid size-8 place-items-center border border-current/20 transition-colors hover:text-primary"><Icon className="size-4" /></a>)}</div> }
