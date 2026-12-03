@@ -27,12 +27,16 @@ export type Experience = {
   /** Customer rating badge, e.g. { score: 5, count: "3,000+" }. */
   rating?: { score: number; count: string };
   /** Fields where this code copy wins over the database copy (e.g. a corrected location). */
-  pinned?: Array<"location" | "overview" | "timing" | "duration" | "limits" | "fullTitle" | "alt">;
+  pinned?: Array<"location" | "overview" | "timing" | "duration" | "limits" | "fullTitle" | "alt" | "price">;
   /** SEO: <title> and meta description overrides for the experience page. */
   seoTitle?: string;
   seoDescription?: string;
   /** Extra long-form sections (H2 + paragraphs) shown on the experience page. */
   sections?: { heading: string; body: string[] }[];
+  /** WhatsApp number for this product's buttons and form (digits with country code); falls back to the site number. */
+  whatsappNumber?: string;
+  /** Extra offer shown on this product's booking buttons, e.g. "Get 10% extra off". */
+  ctaOffer?: string;
   /** FAQs shown on the page and published as FAQPage structured data. */
   faqs?: { q: string; a: string }[];
 };
@@ -92,10 +96,10 @@ export const activities: Experience[] = [
   { slug: "flying-board", title: "Flying Board", kind: "Activity", category: "Adventure", image: images.flyingBoard, alt: "Rider soaring on a flyboard above turquoise water near towering cliffs", location: "Havelock Island", timing: "Daily, weather and sea conditions permitting", duration: "Water activity", price: "₹4,700 per person", originalPrice: "₹5,500 per person", highlights: ["VIP access to all the activities at Elephant Beach"], rating: { score: 5, count: "3,000+" }, limits: "Ask our team for today's availability", overview: "Rise above the water on a thrilling flying board experience, subject to weather and sea conditions." },
   { slug: "underwater-scooter", title: "Underwater Scooter", kind: "Activity", category: "Underwater", image: images.underwaterScooter, alt: "Diver gliding with an underwater scooter over a coral reef in clear blue water", location: "Havelock Island", timing: "Daily, weather and sea conditions permitting", duration: "Underwater experience", price: "₹5,500 per person", limits: "Ask our team for today's availability", overview: "Explore below the surface on an underwater scooter experience, subject to weather and sea conditions." },
   { slug: "kayaking-day", title: "Kayaking Day", kind: "Activity", category: "Adventure", image: images.kayakingDay, alt: "Kayaker paddling turquoise tropical water past green islands", location: "Havelock Island", timing: "Morning & afternoon sessions", duration: "1–2 hours", price: "From ₹2,500", limits: "All ages welcome", overview: "Paddle a kayak through calm turquoise water along mangroves and the island coastline." },
-  { slug: "kayaking-night", title: "Kayaking Night", fullTitle: "Bioluminescence Night Kayaking in Havelock", kind: "Activity", category: "Adventure", image: images.kayakingNight, alt: "Bioluminescence night kayaking in Havelock — glowing kayaks on dark water at Govind Nagar Beach No. 2", location: "Govind Nagar Beach No. 2, Havelock Island", timing: "After sunset", duration: "1.5–2 hours", price: "₹2,500 per person", originalPrice: "₹3,500 per person", rating: { score: 5, count: "3,000+" }, pinned: ["location", "overview", "fullTitle", "alt"], limits: "Basic water confidence advised",
+  { slug: "kayaking-night", title: "Kayaking Night", fullTitle: "Bioluminescence Night Kayaking in Havelock", kind: "Activity", category: "Adventure", image: images.kayakingNight, alt: "Bioluminescence night kayaking in Havelock — glowing kayaks on dark water at Govind Nagar Beach No. 2", location: "Govind Nagar Beach No. 2, Havelock Island", timing: "After sunset", duration: "1.5–2 hours", price: "₹3,500 per person", ctaOffer: "Get 10% extra off", whatsappNumber: "917827629643", rating: { score: 5, count: "3,000+" }, pinned: ["location", "overview", "fullTitle", "alt", "price"], limits: "Basic water confidence advised",
     seoTitle: "Night Kayaking in Havelock – Bioluminescence Kayaking | Canopus Marine",
-    seoDescription: "Bioluminescence night kayaking in Havelock from Govind Nagar Beach No. 2 — a guided 1.5–2 hour paddle after sunset. Now ₹2,500 per person. Rated 5★ by 3,000+ guests.",
-    overview: "Night kayaking in Havelock is a guided 1.5–2 hour paddle after sunset from Govind Nagar Beach No. 2, where on dark nights the sea glows blue-green with bioluminescent plankton around every paddle stroke. Our bioluminescence kayaking in Havelock is led by an experienced crew with a safety briefing and equipment provided, and costs ₹2,500 per person (offer price, regular ₹3,500).",
+    seoDescription: "Bioluminescence night kayaking in Havelock from Govind Nagar Beach No. 2 — a guided 1.5–2 hour paddle after sunset. ₹3,500 per person — book now & get 10% extra off. Rated 5★ by 3,000+ guests.",
+    overview: "Night kayaking in Havelock is a guided 1.5–2 hour paddle after sunset from Govind Nagar Beach No. 2, where on dark nights the sea glows blue-green with bioluminescent plankton around every paddle stroke. Our bioluminescence kayaking in Havelock is led by an experienced crew with a safety briefing and equipment provided, and costs ₹3,500 per person — book now and get 10% extra off.",
     sections: [
       { heading: "What is bioluminescence night kayaking in Havelock?", body: [
         "Bioluminescence is natural light made by tiny marine plankton. When the water around them is disturbed — by a paddle, your hand or the kayak itself — they flash a soft blue-green glow. On a bioluminescence night kayaking trip in Havelock you paddle through calm, dark water and watch the sea light up around you.",
@@ -112,7 +116,7 @@ export const activities: Experience[] = [
       ] },
     ],
     faqs: [
-      { q: "How much does night kayaking in Havelock cost?", a: "Bioluminescence night kayaking in Havelock with Canopus Marine costs ₹2,500 per person (special offer, regular price ₹3,500 per person). The session lasts about 1.5–2 hours." },
+      { q: "How much does night kayaking in Havelock cost?", a: "Bioluminescence night kayaking in Havelock with Canopus Marine costs ₹3,500 per person, and you get 10% extra off when you book now through this page. The session lasts about 1.5–2 hours." },
       { q: "Where is bioluminescence kayaking done in Havelock?", a: "Our bioluminescence kayaking in Havelock starts from Govind Nagar Beach No. 2 on Havelock Island (Swaraj Dweep). We confirm the exact meeting point and reporting time when you book." },
       { q: "What time does Havelock night kayaking start and how long is it?", a: "Havelock night kayaking starts after sunset and lasts about 1.5–2 hours, including the safety briefing." },
       { q: "Is bioluminescence guaranteed on a night kayaking trip?", a: "No. Bioluminescence is natural, so how bright it glows changes from night to night. It is usually easiest to see on dark nights around the new moon and harder to see on bright full-moon nights." },

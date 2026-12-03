@@ -11,11 +11,12 @@ type Props = {
 };
 
 // Green "Book on WhatsApp" button that opens a chat with the product details pre-typed.
-export function WhatsAppButton({ product, label = "Book on WhatsApp", size = "sm", className = "" }: Props) {
+export function WhatsAppButton({ product, label, size = "sm", className = "" }: Props) {
+  label = label ?? (product.ctaOffer ? `Book Now & ${product.ctaOffer}` : "Book on WhatsApp");
   const sizing = size === "lg" ? "h-12 px-6 text-base" : "h-9 px-3 text-sm";
   return (
     <a
-      href={whatsappLink(productMessage(product))}
+      href={whatsappLink(productMessage(product), product.whatsappNumber)}
       target="_blank"
       rel="noreferrer"
       aria-label={`${label}: ${product.title}`}

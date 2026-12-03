@@ -284,6 +284,7 @@ function Page() {
           <aside className="h-fit bg-card p-7 shadow-lg lg:sticky lg:top-28">
             <p className="text-sm font-bold uppercase text-primary">Book this experience</p>
             <div className="mt-2"><OfferPrice x={x} /></div>
+            {x.ctaOffer && <p className="mt-2 inline-block rounded-full bg-green-100 px-3 py-1 text-sm font-bold text-green-800">🎉 Book now & {x.ctaOffer.charAt(0).toLowerCase()}{x.ctaOffer.slice(1)}</p>}
             {x.priceNote && <p className="mt-2 text-sm text-muted-foreground">{x.priceNote}</p>}
             {x.highlights && <Highlights items={x.highlights} className="mt-4" />}
             {x.rating && <div className="mt-4 rounded-md bg-muted px-3 py-2"><RatingBadge rating={x.rating} /></div>}

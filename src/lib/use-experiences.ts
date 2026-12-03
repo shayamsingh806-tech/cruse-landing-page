@@ -52,6 +52,8 @@ export function mergeExperiences(rows: ExperienceRow[] | undefined): Experience[
     if (s?.sections) x.sections = s.sections;
     if (s?.faqs) x.faqs = s.faqs;
     if (s?.seoTitle) x.seoTitle = s.seoTitle;
+    if (s?.whatsappNumber) x.whatsappNumber = s.whatsappNumber;
+    if (s?.ctaOffer) x.ctaOffer = s.ctaOffer;
     if (s?.seoDescription) x.seoDescription = s.seoDescription;
     return x;
   };

@@ -17,7 +17,7 @@ export function openWhatsApp(text: string, number?: string) {
   else window.location.href = url;
 }
 
-type ProductLike = { title: string; slug: string; kind?: string; price?: string; originalPrice?: string | undefined; location?: string; timing?: string };
+type ProductLike = { title: string; slug: string; kind?: string; price?: string; originalPrice?: string | undefined; location?: string; timing?: string; ctaOffer?: string | undefined; whatsappNumber?: string | undefined };
 
 // Pre-typed message for "Book on WhatsApp" buttons on cruises, activities and combos.
 export function productMessage(p: ProductLike) {
@@ -25,6 +25,7 @@ export function productMessage(p: ProductLike) {
   return [
     `Hi Canopus Marine! I'm interested in *${p.title}*${p.kind ? ` (${p.kind})` : ""}.`,
     ...(p.price ? [`Price: ${p.price}${p.originalPrice ? ` (offer — regular ${p.originalPrice})` : ""}`] : []),
+    ...(p.ctaOffer ? [`Offer: Book now & ${p.ctaOffer.charAt(0).toLowerCase()}${p.ctaOffer.slice(1)}`] : []),
     ...(p.location ? [`Location: ${p.location}`] : []),
     ...(p.timing ? [`Timing: ${p.timing}`] : []),
     `Link: ${SITE_URL}${path}`,

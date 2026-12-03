@@ -114,6 +114,7 @@ export function BookingForm({ lockedTitle, compact }: { lockedTitle?: string | u
       kind === "booking" ? "*New Booking Request — Canopus Marine website*" : "*New Enquiry — Canopus Marine website*",
       "",
       `*Experience:* ${experience}`,
+      ...(chosen?.ctaOffer ? [`*Offer:* Book now & ${chosen.ctaOffer.charAt(0).toLowerCase()}${chosen.ctaOffer.slice(1)}`] : []),
       `*Date:* ${prettyDate || date}`,
       `*Guests:* ${guestLine}`,
       ...(total ? [`*Total:* ₹${total.toLocaleString("en-IN")}`] : []),
@@ -126,7 +127,7 @@ export function BookingForm({ lockedTitle, compact }: { lockedTitle?: string | u
       kind === "booking" ? "Please confirm availability and share payment details." : "Please check availability and get back to me.",
     ];
     const message = lines.join("\n");
-    openWhatsApp(message);
+    openWhatsApp(message, chosen?.whatsappNumber);
     trackLead("whatsapp", kind === "booking" ? "booking_form" : "booking_form_enquiry", { item_name: experience, value: total ?? undefined, guests: guestCount, booking_date: date });
     trackChatEvent("checkout_start", { experience, guests: guestCount, total: total ?? 0, via_chat: chatAttribution() === "chat", path: `booking_form_whatsapp_${kind}` });
     // Also keep a copy in the database when the server allows it (ignored if not configured).
@@ -160,7 +161,7 @@ export function BookingForm({ lockedTitle, compact }: { lockedTitle?: string | u
           {done.paid ? "Thank you! Our team will contact you with your trip details." : "WhatsApp has opened with your details filled in — just press Send. Our team will confirm availability."}
         </p>
         <Button asChild size="lg" className="mt-6">
-          <a href={whatsappLink(done.message)} target="_blank" rel="noreferrer" data-lead-skip>
+          <a href={whatsappLink(done.message, chosen?.whatsappNumber)} target="_blank" rel="noreferrer" data-lead-skip>
             Open WhatsApp again
           </a>
         </Button>
@@ -242,7 +243,7 @@ export function BookingForm({ lockedTitle, compact }: { lockedTitle?: string | u
         </div>
       )}
       <Button type="button" size="lg" disabled={busy} onClick={() => sendToWhatsApp("booking")}>
-        {total ? `Book ₹${total.toLocaleString("en-IN")} on WhatsApp` : "Book on WhatsApp"}
+        {chosen?.ctaOffer ? `Book Now & ${chosen.ctaOffer}` : total ? `Book ₹${total.toLocaleString("en-IN")} on WhatsApp` : "Book on WhatsApp"}
       </Button>
       <Button type="button" size="lg" variant="outline" disabled={busy} onClick={() => sendToWhatsApp("enquiry")}>
         Enquire on WhatsApp
