@@ -138,6 +138,12 @@ function Page() {
       <section className="py-20">
         <div className="mx-auto grid max-w-[1200px] gap-12 px-6 lg:grid-cols-[1fr_360px]">
           <article>
+            {/* Packages come first on pages that have them; the rest of the content follows. */}
+            {x.packages && (
+              <div className="mb-14">
+                <PackageCards x={x} />
+              </div>
+            )}
             <SectionHeading kicker="The Experience" title={`Discover ${x.title}`} />
             {x.rating && <div className="mt-4"><RatingBadge rating={x.rating} /></div>}
             {x.highlights && <Highlights items={x.highlights} className="mt-4" />}
@@ -150,8 +156,6 @@ function Page() {
               {x.reporting ? <Fact icon={<CalendarDays />} label="Reporting Time" value={x.reporting} /> : <Fact icon={<Users />} label="Guest notes" value={x.limits} />}
               {x.reporting && <Fact icon={<Users />} label="Guest notes" value={x.limits} />}
             </div>
-
-            <PackageCards x={x} />
 
             {x.sections?.map((sec) => (
               <section key={sec.heading} className="mt-12">

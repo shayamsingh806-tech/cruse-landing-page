@@ -20,7 +20,7 @@ function packageMessage(x: Experience, p: Pkg) {
 export function PackageCards({ x }: { x: Experience }) {
   if (!x.packages?.length) return null;
   return (
-    <section id="packages" className="mt-12 scroll-mt-28">
+    <section id="packages" className="scroll-mt-28">
       <h2 className="text-2xl font-bold md:text-3xl">🌹 Choose Your Romantic Package</h2>
       {x.packagesIntro?.map((line) => (
         <p key={line} className="mt-3 leading-7 text-muted-foreground">{line}</p>
