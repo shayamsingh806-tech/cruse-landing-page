@@ -132,6 +132,7 @@ type ExperienceLdInput = {
   duration: string;
   price: string;
   overview: string;
+  packages?: { name: string; price: string }[] | undefined;
 };
 
 /** Rich TouristTrip + Offer structured data for a cruise or activity page. */
@@ -159,7 +160,20 @@ export const experienceLd = (x: ExperienceLdInput) => {
         ],
       },
       provider: { "@type": "TravelAgency", name: SITE_NAME, url: `${SITE_URL}/` },
-      ...(price
+      ...(x.packages?.length
+        ? {
+            offers: {
+              "@type": "AggregateOffer",
+              priceCurrency: "INR",
+              lowPrice: Math.min(...x.packages.map((p) => parseInrPrice(p.price) ?? Infinity)),
+              highPrice: Math.max(...x.packages.map((p) => parseInrPrice(p.price) ?? 0)),
+              offerCount: x.packages.length,
+              availability: "https://schema.org/InStock",
+              url: absoluteUrl(path),
+              offers: x.packages.map((p) => ({ "@type": "Offer", name: p.name, price: parseInrPrice(p.price), priceCurrency: "INR" })),
+            },
+          }
+        : price
         ? {
             offers: {
               "@type": "Offer",

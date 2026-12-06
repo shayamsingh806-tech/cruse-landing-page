@@ -46,6 +46,7 @@ export function BookingForm({ lockedTitle, compact }: { lockedTitle?: string | u
   const [adultsRaw, setAdultsRaw] = useState("2");
   const [childrenRaw, setChildrenRaw] = useState("0");
   const [infantsRaw, setInfantsRaw] = useState("0");
+  const [pkgId, setPkgId] = useState("");
   const num = (v: string, min: number) => Math.min(200, Math.max(min, Math.floor(Number(v)) || min));
   const guests = num(guestsRaw, 1);
   const adults = num(adultsRaw, 1);
@@ -83,7 +84,13 @@ export function BookingForm({ lockedTitle, compact }: { lockedTitle?: string | u
   const hasChildRate = pricingMode === "child-rate";
   const childUnit = hasChildRate && chosen?.priceNote ? rupees(chosen.priceNote) : null;
   const guestCount = hasAgePricing ? adults + children + infants : Math.max(1, guests);
-  const total = hasChildRate
+  const pkg = chosen?.packages?.find((p) => p.id === pkgId);
+  const couples = Math.max(1, Math.ceil(guestCount / 2));
+  const total = chosen?.packages
+    ? pkg
+      ? (rupees(pkg.price) ?? 0) * couples
+      : null
+    : hasChildRate
     ? (unit ?? 0) * adults + (childUnit ?? 0) * children
     : pricingMode === "infant-free"
       ? (unit ?? 0) * adults
@@ -114,6 +121,7 @@ export function BookingForm({ lockedTitle, compact }: { lockedTitle?: string | u
       kind === "booking" ? "*New Booking Request — Canopus Marine website*" : "*New Enquiry — Canopus Marine website*",
       "",
       `*Experience:* ${experience}`,
+      ...(pkg ? [`*Package:* ${pkg.name} — ${pkg.price}${couples > 1 ? ` × ${couples} couples` : ""}`] : []),
       ...(chosen?.ctaOffer ? [`*Offer:* Book now & ${chosen.ctaOffer.charAt(0).toLowerCase()}${chosen.ctaOffer.slice(1)}`] : []),
       `*Date:* ${prettyDate || date}`,
       `*Guests:* ${guestLine}`,
@@ -190,6 +198,21 @@ export function BookingForm({ lockedTitle, compact }: { lockedTitle?: string | u
           </select>
         </div>
       )}
+      {chosen?.packages && (
+        <label className="text-sm font-semibold">
+          Package
+          <select name="package" value={pkgId} onChange={(e) => setPkgId(e.target.value)} required className="mt-2 h-11 w-full rounded-md border border-input bg-background px-3 font-normal">
+            <option value="" disabled>
+              Choose a package
+            </option>
+            {chosen.packages.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.name} — {p.price}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
       <div className={`grid gap-4 ${hasAgePricing ? "" : "sm:grid-cols-2"}`}>
         <label className="text-sm font-semibold">
           Date
@@ -235,6 +258,8 @@ export function BookingForm({ lockedTitle, compact }: { lockedTitle?: string | u
                {hasChildRate && <p>Children: {children} × ₹{childUnit?.toLocaleString("en-IN")}</p>}
               <p>Infants: {infants} × Free</p>
             </div>
+          ) : pkg ? (
+            <p className="mb-1 text-muted-foreground">{pkg.name}: {pkg.price} × {couples} couple{couples > 1 ? "s" : ""}</p>
           ) : unit ? (
             <p className="mb-1 text-muted-foreground">₹{unit.toLocaleString("en-IN")} × {guests}</p>
           ) : null}

@@ -5,6 +5,7 @@ import { CardsGrid, HeroBanner, SectionHeading } from "@/components/site/section
 import { BookingForm } from "@/components/site/BookingForm";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { Highlights, OfferPrice, RatingBadge } from "@/components/site/OfferBits";
+import { PackageCards } from "@/components/site/PackageCards";
 import { Lightbox } from "@/components/site/Lightbox";
 import { seo, breadcrumbLd, experienceLd, faqLd } from "@/lib/seo";
 import { experienceBySlug } from "@/lib/site-data";
@@ -150,6 +151,8 @@ function Page() {
               {x.reporting && <Fact icon={<Users />} label="Guest notes" value={x.limits} />}
             </div>
 
+            <PackageCards x={x} />
+
             {x.sections?.map((sec) => (
               <section key={sec.heading} className="mt-12">
                 <h2 className="text-2xl font-bold">{sec.heading}</h2>
@@ -284,6 +287,7 @@ function Page() {
           <aside className="h-fit bg-card p-7 shadow-lg lg:sticky lg:top-28">
             <p className="text-sm font-bold uppercase text-primary">Book this experience</p>
             <div className="mt-2"><OfferPrice x={x} /></div>
+            {x.packages && <a href="#packages" className="mt-3 inline-block text-sm font-bold text-primary underline underline-offset-4">See Silver, Gold & Platinum packages ↓</a>}
             {x.ctaOffer && <p className="mt-2 inline-block rounded-full bg-green-100 px-3 py-1 text-sm font-bold text-green-800">🎉 Book now & {x.ctaOffer.charAt(0).toLowerCase()}{x.ctaOffer.slice(1)}</p>}
             {x.priceNote && <p className="mt-2 text-sm text-muted-foreground">{x.priceNote}</p>}
             {x.highlights && <Highlights items={x.highlights} className="mt-4" />}
