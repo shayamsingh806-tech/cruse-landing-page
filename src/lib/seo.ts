@@ -97,7 +97,7 @@ export const organizationLd = {
     url: `${SITE_URL}/`,
     image: defaultOgImage(),
     priceRange: "₹₹",
-    telephone: ["+91-99332-46262", "+91-99332-22257"],
+    telephone: ["+91-99332-46262"],
     address: {
       "@type": "PostalAddress",
       streetAddress: "Ground Floor, MB 2/12 Biggi Line",

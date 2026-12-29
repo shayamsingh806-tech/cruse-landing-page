@@ -41,7 +41,7 @@ const Email = ({ name, experience, bookingDate, guests, phone, notes, reference 
           <Text style={step}><strong>2.</strong> Once confirmed, we'll share payment details to secure your spot.</Text>
           <Text style={step}><strong>3.</strong> After payment, you'll receive your booking confirmation with reporting time and place.</Text>
           <Hr style={hr} />
-          <Text style={small}>Need to change something or have a question? Reply to this email, or call +91-99332-46262 / +91-99332-22257.</Text>
+          <Text style={small}>Need to change something or have a question? Reply to this email, or call +91-99332-46262.</Text>
           <Text style={small}>Canopus Marine · Havelock Island & Port Blair, Andaman Islands</Text>
         </Section>
       </Container>

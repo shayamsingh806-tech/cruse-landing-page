@@ -39,7 +39,7 @@ const Email = ({ name, experience, bookingDate, guests, amount, paymentStatus, p
           </Section>
           <Text style={text}>Please report 15 minutes before departure at Havelock Jetty and carry a valid photo ID. Our team may call you to confirm the timings.</Text>
           <Hr style={hr} />
-          <Text style={small}>Questions? Just reply to this email, or call +91-99332-46262 / +91-99332-22257.</Text>
+          <Text style={small}>Questions? Just reply to this email, or call +91-99332-46262.</Text>
           <Text style={small}>Canopus Marine · Havelock Island & Port Blair, Andaman Islands</Text>
         </Section>
       </Container>
